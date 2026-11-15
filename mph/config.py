@@ -86,7 +86,8 @@ def load(file: Path | str = None):
 
     If `file` is not given, looks for a configuration file named `MPh.ini` in
     the current directory, or in the folder inside the user profile as returned
-    by [`location()`](#location), or in this library's folder, in that order.
+    by [`location()`][mph.config.location], or in this library's folder, in
+    that order.
     If no such file is found, the hard-coded default values are used.
     """
     if not file:
@@ -123,7 +124,7 @@ def save(file: Path | str = None):
     Saves the configuration in the given `.ini` file.
 
     If `file` is not given, saves the configuration in `MPh.ini` inside the
-    default folder returned by [`location()`](#location).
+    default folder returned by [`location()`][mph.config.location].
     """
     if not file:
         file = location()/'MPh.ini'

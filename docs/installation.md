@@ -40,16 +40,17 @@ Additionally, whichever Comsol installation starts when you run `comsol` in
 the console, will be found as well, even if in a custom location.
 
 If you want to be able to select an alternative Comsol installation via MPh's
-API, by passing the `version` argument to [`mph.start()`](#start), and that
+API, by passing the `version` argument to [`mph.start()`][mph.start], and
+that
 Comsol version happens to be installed in a custom location, you can [create a
 symbolic link] in `~/.local` on Linux and in `~/Application` on macOS. Have it
 point to the corresponding Comsol folder and give the link a name that starts
 with `comsol`.
 
-```{note}
-For most users who already have a recent Comsol version installed, MPh will
-work out of the box.
-```
+!!! note
+
+    For most users who already have a recent Comsol version installed, MPh
+    will work out of the box.
 
 
 ## Licenses
@@ -65,8 +66,10 @@ another. This is true for the most common license types: "CPU-Locked" and
 For more outlandish license types, that may not be the case. For example, the
 "Class Kit" license requires users to pass the command-line argument `-ckl`
 when starting Comsol. In this particular case, you can tell MPh to do the same,
-by setting [`mph.option('classkit', True)`](#option) before calling
-[`mph.start()`](#start). In other such cases, [open an issue] if you want to
+by setting [`mph.option('classkit', True)`][mph.config.option] before
+calling
+[`mph.start()`][mph.start]. In other such cases, [open an issue] if you want
+to
 add support to the code base.
 
 

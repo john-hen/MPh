@@ -63,4 +63,4 @@ jobs:
         run:  uv sync --group docs
 
       - name: Render documentation.
-        run:  uv run sphinx-build --fail-on-warning docs build/docs
+        run:  uv run tools/render_docs.py

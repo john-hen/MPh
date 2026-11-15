@@ -1,4 +1,1 @@
-﻿# tree
-
-```{autofunction} mph.tree
-```
+::: mph.tree

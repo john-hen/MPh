@@ -7,8 +7,8 @@ ecosystem.
 
 For automated testing we rely on [pyTest] and [Coverage.py]. Code quality is
 assured by [Ruff]. Packaging and project management is handled by [UV]. The
-documentation is rendered by [Sphinx] using the [MyST] parser to process the
-Markdown input and the [Furo] theme to style the HTML output.
+documentation is rendered by [Zensical], with the API reference generated
+from the source code's doc-strings by [mkdocstrings].
 
 Thanks to the [contributors] as well as anyone reporting [issues] and helping
 to resolve them.
@@ -16,9 +16,8 @@ to resolve them.
 
 [JPype]:        http://jpype.org
 [NumPy]:        https://numpy.org
-[Sphinx]:       https://www.sphinx-doc.org
-[Furo]:         https://pradyunsg.me/furo
-[MyST]:         https://github.com/executablebooks/MyST-Parser
+[Zensical]:     https://zensical.org
+[mkdocstrings]: https://mkdocstrings.github.io
 [pyTest]:       https://docs.pytest.org
 [Coverage.py]:  https://github.com/nedbat/coveragepy
 [Ruff]:         https://docs.astral.sh/ruff/linter

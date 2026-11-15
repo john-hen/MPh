@@ -1,0 +1,63 @@
+# Configuration for rendering the documentation with Zensical.
+#
+# This folder contains the documentation source files that are rendered
+# as a static web site by the documentation generator Zensical, which is
+# configured by this very file. The rendering process is triggered by
+# running `zensical build` on the command line, usually via the helper
+# script `tools/render_docs.py`. The rendered HTML ends up in the folder
+# `build/docs`, wherein `index.html` is the start page.
+#
+# The documentation source is written in Markdown. It comprises the `.md`
+# files in the `docs` folder, of which `index.md` maps to the start page,
+# as well as the doc-strings in the package's source code, which make up
+# the API documentation. The API reference pages in `docs/api` pull in
+# the doc-strings via the mkdocstrings plugin.
+
+[project]
+site_name        = 'MPh'
+site_description = 'Pythonic scripting interface for Comsol Multiphysics'
+site_url         = 'https://mph.readthedocs.io/'
+repo_url         = 'https://github.com/MPh-py/MPh'
+docs_dir         = 'docs'
+site_dir         = 'build/docs'
+extra_css        = ['stylesheets/extra.css']
+nav = [
+    { 'Home'           = 'index.md' },
+    { 'Installation'   = 'installation.md' },
+    { 'Tutorial'       = 'tutorial.md' },
+    { 'Demonstrations' = 'demonstrations.md' },
+    { 'API'            = [
+        { 'Overview'   = 'api.md' },
+        { 'start'      = 'api/mph.start.md' },
+        { 'config'     = 'api/mph.config.md' },
+        { 'Client'     = 'api/mph.Client.md' },
+        { 'Server'     = 'api/mph.Server.md' },
+        { 'Model'      = 'api/mph.Model.md' },
+        { 'Node'       = 'api/mph.Node.md' },
+        { 'tree'       = 'api/mph.tree.md' },
+        { 'inspect'    = 'api/mph.inspect.md' },
+        { 'discovery'  = 'api/mph.discovery.md' },
+    ] },
+    { 'Limitations'    = 'limitations.md' },
+    { 'Releases'       = 'releases.md' },
+    { 'Credits'        = 'credits.md' },
+]
+
+[project.theme]
+logo    = 'images/logo.svg'
+favicon = 'images/logo.svg'
+
+# Cross-references to other pages and API objects.
+[project.plugins.autorefs]
+
+# API documentation generated from doc-strings.
+[project.plugins.mkdocstrings.handlers.python]
+paths = ['.']
+inventories = [
+    'https://docs.python.org/3/objects.inv',
+    'https://numpy.org/doc/stable/objects.inv',
+]
+options.heading_level       = 2
+options.show_root_full_path = false
+options.show_source         = false
+options.members_order       = 'source'

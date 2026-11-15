@@ -23,7 +23,7 @@ demonstration.
 Additionally, there are some known, but unresolved issues with JPype's shutdown
 of the Java virtual machine. Notably, pressing <kbd>Ctrl+C</kbd> to interrupt
 an ongoing operation will usually crash the Python session. So do not rely on
-catching [`KeyboardInterrupt`](#KeyboardInterrupt) exceptions in application
+catching [`KeyboardInterrupt`][KeyboardInterrupt] exceptions in application
 code.
 
 
@@ -38,7 +38,8 @@ process. The second approach is slower to start up and relies on the
 inter-process communication, but would also work across the network, i.e., for
 remote sessions where the client runs locally and delegates the heavy lifting
 to a server running on another machine. If we instantiate the
-[`Client`](#Client) class without providing a value for the network port, it
+[`Client`][mph.Client] class without providing a value for the network port,
+it
 will create a stand-alone client. Otherwise it will run as a thin client in
 client–server mode.
 
@@ -79,16 +80,18 @@ environment variable and then runs MPh in a second Python subprocess. Clearly,
 none of this is ideal. Starting the client should work without any of these
 detours.
 
-Therefore, the function [`mph.start()`](#start) defaults to operating in
+Therefore, the function [`mph.start()`][mph.start] defaults to operating in
 client–server mode. This is reflected in the configuration option `'session'`,
-accessible via [`mph.option()`](#option), being set to `'client-server'` by
+accessible via [`mph.option()`][mph.config.option], being set to
+`'client-server'` by
 default. Alternatively, it could be set to `'stand-alone'` to unconditionally
 request a stand-alone client. Or to `'platform-dependent'` to request a
 stand-alone client on Windows, but client–server mode on other platforms.
 
 Performance in client–server mode is noticeably worse in certain scenarios, not
 just at start-up. If functions access the Comsol API frequently, such as when
-navigating the model tree, perhaps even recursively as [`mph.tree()`](#tree)
+navigating the model tree, perhaps even recursively as
+[`mph.tree()`][mph.tree]
 does, then client–server mode can be slower by a large factor compared to a
 stand-alone client. Rest assured however that simulation times are not
 affected.

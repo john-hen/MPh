@@ -1,4 +1,1 @@
-﻿# config
-
-```{automodule} mph.config
-```
+::: mph.config

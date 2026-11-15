@@ -9,15 +9,13 @@ build:
     jobs:
         pre_install:
           - asdf plugin add uv
-          - asdf install uv 0.7.3
-          - asdf global uv 0.7.3
+          - asdf install uv latest
+          - asdf global uv latest
         install:
-          - uv tool run --from=toml-cli
-            toml set --toml-path=pyproject.toml
-            project.requires-python ">= 3.13"
           - uv sync --only-group docs
         build:
           html:
-            - uv run
-              sphinx-build --fail-on-warning
-              docs $READTHEDOCS_OUTPUT/html
+            - uv run tools/render_docs.py
+        post_build:
+          - mkdir --parents $READTHEDOCS_OUTPUT/html
+          - cp --recursive build/docs/. $READTHEDOCS_OUTPUT/html

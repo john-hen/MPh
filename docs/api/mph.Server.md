@@ -1,4 +1,1 @@
-﻿# Server
-
-```{autoclass} mph.Server
-```
+::: mph.Server

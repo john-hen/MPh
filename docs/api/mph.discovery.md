@@ -1,4 +1,1 @@
-﻿# discovery
-
-```{automodule} mph.discovery
-```
+::: mph.discovery

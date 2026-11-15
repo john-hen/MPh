@@ -1,4 +1,1 @@
-﻿# start
-
-```{autofunction} mph.start
-```
+::: mph.start

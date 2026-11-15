@@ -36,14 +36,3 @@ software.
     https://img.shields.io/github/stars/MPh-py/MPh?label=GitHub&style=social)](
     https://github.com/MPh-py/MPh)
 
-```{toctree}
-:hidden:
-
-installation
-tutorial
-demonstrations
-api
-limitations
-releases
-credits
-```

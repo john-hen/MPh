@@ -1,4 +1,1 @@
-﻿# inspect
-
-```{autofunction} mph.inspect
-```
+::: mph.inspect

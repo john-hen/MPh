@@ -1,4 +1,1 @@
-﻿# Node
-
-```{autoclass} mph.Node
-```
+::: mph.Node

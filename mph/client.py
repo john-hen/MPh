@@ -111,7 +111,8 @@ class Client:
 
     The `host` address defaults to `'localhost'`, but could be any domain name
     or IP address. If `host=None` is passed, the client will remain in a
-    disconnected state until [`connect()`](#connect) is called. This is
+    disconnected state until [`connect()`][mph.Client.connect] is called.
+    This is
     sometimes useful to catch run-time errors at start-up.
 
     This class is a wrapper around the [`com.comsol.model.util.ModelUtil`][1]
@@ -341,7 +342,8 @@ class Client:
         """
         Enables or disables caching of previously loaded models.
 
-        Caching means that the [`load`](#Client.load) method will check if a
+        Caching means that the [`load`][mph.Client.load] method will check
+        if a
         model has been previously loaded from the same file-system path and,
         if so, return the in-memory model object instead of reloading it from
         disk. By default (at start-up) caching is disabled.
@@ -360,7 +362,8 @@ class Client:
 
     def create(self, name: str = None) -> Model:
         """
-        Creates a new model and returns it as a [`Model`](#Model) instance.
+        Creates a new model and returns it as a [`Model`][mph.Model]
+        instance.
 
         An optional `name` can be supplied. Otherwise the model will retain its
         automatically generated name, like "Model 1".
@@ -375,7 +378,7 @@ class Client:
         return model
 
     def remove(self, model: str | Model):
-        """Removes the given [`model`](#Model) from memory."""
+        """Removes the given [`model`][mph.Model] from memory."""
         if isinstance(model, str):
             if model not in self.names():
                 error = f'No model named "{model}" exists.'
@@ -421,7 +424,7 @@ class Client:
 
         This will fail for stand-alone clients or if the client is already
         connected to a server. In the latter case, call
-        [`disconnect()`](#disconnect) first.
+        [`disconnect()`][mph.Client.disconnect] first.
         """
         if self.standalone:
             error = 'Stand-alone clients cannot connect to a server.'
@@ -440,7 +443,7 @@ class Client:
         """
         Disconnects the client from the server.
 
-        Note that the [`server`](#Server), unless started with the option
+        Note that the [`server`][mph.Server], unless started with the option
         `multi` set to `'on'`, will shut down as soon as the client
         disconnects.
         """

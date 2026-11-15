@@ -36,7 +36,7 @@ class Node:
     child nodes, or "running" it.
 
     Instances of this class reference a node in the model tree and work
-    similarly to [`Path`](#pathlib.Path) objects from Python's standard
+    similarly to [`Path`][pathlib.Path] objects from Python's standard
     library. They support string concatenation to the right with the division
     operator in order to reference child nodes:
     ```python
@@ -47,7 +47,8 @@ class Node:
     Node('functions/step')
     ```
 
-    Note how the [`model`](#Model) object also supports the division operator
+    Note how the [`model`][mph.Model] object also supports the division
+    operator
     in order to generate node references. As mere references, nodes must must
     not necessarily exist in the model tree:
     ```python
@@ -55,7 +56,8 @@ class Node:
     False
     ```
 
-    In interactive sessions, the convenience function [`mph.tree()`](#tree) may
+    In interactive sessions, the convenience function
+    [`mph.tree()`][mph.tree] may
     prove useful to see the node's branch in the model tree at a glance:
     ```console
     >>> mph.tree(model/'physics')
@@ -76,7 +78,8 @@ class Node:
 
     In rare cases, the node name itself might contain a forward slash, such as
     the dataset `sweep/solution` that happens to exist in the demo model from
-    the [Tutorial](/tutorial.md). These literal forward slashes can be escaped
+    the [Tutorial](../tutorial.md). These literal forward slashes can be
+    escaped
     by doubling the character:
     ```python
     >>> node = model/'datasets/sweep//solution'
@@ -91,7 +94,7 @@ class Node:
     but would necessarily implement the [`com.comsol.model.ModelEntity`][1]
     interface. That Java object can be accessed directly via the `.java`
     property. The full Comsol functionality is thus available if needed. The
-    convenience function [`mph.inspect()`](#inspect) is provided for
+    convenience function [`mph.inspect()`][mph.inspect] is provided for
     introspection of the Java object in an interactive session.
 
     [1]: https://doc.comsol.com/6.0/doc/com.comsol.help.comsol/api\
@@ -897,7 +900,8 @@ def tree(node: Node | Model, max_depth: int = None):
     Displays the model tree.
 
     This is a convenience function to visualize, in an interactive Python
-    session, the branch of the model tree underneath a given [`node`](#Node).
+    session, the branch of the model tree underneath a given
+    [`node`][mph.Node].
     It produces console output such as this:
     ```console
     >>> mph.tree(model/'physics')
@@ -919,7 +923,8 @@ def tree(node: Node | Model, max_depth: int = None):
     Specify `max_depth` to possibly limit the number of lower branches.
 
     Often the node would refer to the model's root in order to inspect the
-    entire model tree. A [`Model`](#Model) object is therefore also accepted
+    entire model tree. A [`Model`][mph.Model] object is therefore also
+    accepted
     as a value for `node`.
 
     Note that this function performs poorly in client–server mode, which is the

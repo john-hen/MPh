@@ -12,10 +12,8 @@ fill the separate halves of the electrode gap. Running the model only requires
 a license for the core Comsol platform, but not for any add-on module beyond
 that.
 
-```{image} images/capacitor.png
-:alt: Screen-shot of demonstration model "capacitor" in Comsol GUI
-:align: center
-```
+![Screen-shot of demonstration model "capacitor" in Comsol GUI](
+    images/capacitor.png)
 
 
 ## Starting Comsol
@@ -27,8 +25,10 @@ was Comsol. So let there be a Comsol client.
 >>> client = mph.start()
 ```
 
-The [`start()`](#start) function returns a client object, i.e. an instance of
-the [`Client`](#Client) class. It takes roughly ten seconds for the client to
+The [`start()`][mph.start] function returns a client object, i.e. an
+instance of
+the [`Client`][mph.Client] class. It takes roughly ten seconds for the
+client to
 spin up.
 
 We could instantiate the client with `client = mph.start(cores=1)` instead to
@@ -49,7 +49,8 @@ Now that we have the client up and running, we can tell it to load a model file.
 >>> model = client.load('capacitor.mph')
 ```
 
-It returns a model object, i.e. an instance of the [`Model`](#Model) class. We
+It returns a model object, i.e. an instance of the [`Model`][mph.Model]
+class. We
 will learn what to do with it further down. For now, it was simply loaded into
 memory. We can list the names of all models the client currently manages.
 ```pycon
@@ -210,12 +211,12 @@ zero time or infinite frequency.
 array(1.31948342)
 ```
 
-All results are returned as [NumPy arrays](#numpy.array). Though "global"
+All results are returned as [NumPy arrays][numpy.array]. Though "global"
 evaluations such as this one could be readily cast to a regular Python
-[`float`](#float).
+[`float`][float].
 
 We might also ask where the electric field is strongest and have
-[`evaluate()`](#Model.evaluate) perform a "local" evaluation.
+[`evaluate()`][mph.Model.evaluate] perform a "local" evaluation.
 ```pycon
 >>> (x, y, E) = model.evaluate(['x', 'y', 'es.normE'])
 >>> E.max()
@@ -304,7 +305,8 @@ second renders an image of the plot featured in the screen-shot at the top of
 the page.
 
 We can trigger all exports at once by calling
-[`model.export()`](#Model.export). Or we can be more selective and just export
+[`model.export()`][mph.Model.export]. Or we can be more selective and just
+export
 one: `model.export('image')`. The exported files will end up in the same folder
 as the model file itself and have the names that were assigned in the model's
 export nodes. Unless we supply custom file names or paths by adding them as the
@@ -348,8 +350,10 @@ irrelevant. We can prune them by resetting that record.
 ```
 
 Most functionality that the library offers is covered in this tutorial. The few
-things that were left out can be gleaned from the [API documentation](#api). A
-number of use-case examples are showcased in chapter "[](#demonstrations)".
+things that were left out can be gleaned from the
+[API documentation](api.md). A
+number of use-case examples are showcased in chapter
+"[Demonstrations](demonstrations.md)".
 That chapter and the API documentation also explain how to go beyond the scope
 of this library and access the full Comsol API from Python, if needed.
 

@@ -34,10 +34,11 @@ test = [
     'pyTest       >= 8',
     'pyTest-cov   >= 7',
 ]
+# Zensical and mkdocstrings require Python 3.11, so the documentation can
+# only be built on newer Python versions than the library itself supports.
 docs = [
-    'Sphinx      >= 8, < 9',
-    'MyST-parser >= 1',
-    'Furo        >= 2024',
+    'Zensical            >= 0.0.74; python_version >= "3.11"',
+    'mkdocstrings-python >= 2;      python_version >= "3.11"',
 ]
 dev = [
     {include-group = 'test'},

@@ -51,18 +51,20 @@ def start(
     client.remove(model)
     ```
 
-    Returns a [`Client`](#Client) instance. Only one client can be instantiated
+    Returns a [`Client`][mph.Client] instance. Only one client can be
+    instantiated
     at a time. Subsequent calls to `start()` will return the client instance
     created in the first call. In order to work around this limitation of the
     Comsol API, separate Python processes have to be started. Refer to section
-    "[](/demonstrations.md#multiple-processes)" for guidance.
+    "[Multiple processes](../demonstrations.md#multiple-processes)" for
+    guidance.
 
     By default, we communicate with the Comsol compute back-end in
     client–server mode. To run a stand-alone client, set `mph.option('session',
     'stand-alone')` up front. A stand-alone client starts up faster and reduces
     the call overhead to the Comsol API. However, it only works out of the box
     on Windows, but not Linux and macOS. Find more details in section
-    "[](/limitations.md#platform-differences)".
+    "[Platform differences](../limitations.md#platform-differences)".
 
     The number of `cores` (threads) the Comsol instance uses can be restricted
     by specifying a number. Otherwise all available cores will be used.

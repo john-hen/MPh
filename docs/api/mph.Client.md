@@ -1,4 +1,1 @@
-﻿# Client
-
-```{autoclass} mph.Client
-```
+::: mph.Client

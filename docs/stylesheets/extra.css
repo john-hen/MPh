@@ -1,0 +1,7 @@
+/* Custom style rules applied to the rendered documentation. */
+
+/* Hide the empty header row of header-less tables, such as the summary
+   tables on the API chapter's start page. */
+.md-typeset table:has(> thead > tr > th:empty) > thead {
+    display: none;
+}

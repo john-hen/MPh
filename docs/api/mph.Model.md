@@ -1,4 +1,1 @@
-﻿# Model
-
-```{autoclass} mph.Model
-```
+::: mph.Model
